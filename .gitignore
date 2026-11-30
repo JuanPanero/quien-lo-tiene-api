@@ -1,0 +1,19 @@
+# Depedencias
+node_modules/
+
+# Variables de entorno reales
+.env
+.env.*
+!.env.example
+
+# Logs locales
+*.log
+npm-debug.log*
+
+# Cobertura de tests / builds futuros
+coverage/
+dist/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
