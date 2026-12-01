@@ -1,21 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
-import { Sequelize } from 'sequelize';
+import sequelize from './db.js';
 
 const app = express();
 
 const PORT = process.env.PORT || 3000;
-
-const sequelize = new Sequelize(
-    process.env.POSTGRES_DB,
-    process.env.POSTGRES_USER,
-    process.env.POSTGRES_PASSWORD,
-    {
-        host: 'localhost',
-        port: 5432,
-        dialect: 'postgres',
-    }
-)
 
 app.get('/health', async(req, res) => {
     try{
