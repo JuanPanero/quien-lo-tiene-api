@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import bcrypt from "bcryptjs";
 import User from "../models/User.js";
-import jwt from 'jsonwebtoken'
+import jwt from 'jsonwebtoken';
 
 export async function register(req, res) {
     try{
@@ -16,15 +16,15 @@ export async function register(req, res) {
         }
 
         if (password.length < 8) {
-            return res.status(400).json({ error: 'La contraseña debe tener 8 caracteres como mínimo'})
+            return res.status(400).json({ error: 'La contraseña debe tener 8 caracteres como mínimo'});
         }
 
         if (Buffer.byteLength(password, 'utf8') > 72) {
             return res.status(400).json({ error: 'La contraseña es demasiado larga' });
         }
 
-        const normalizedName = name.trim()
-        const normalizedEmail = email.toLowerCase().trim()
+        const normalizedName = name.trim();
+        const normalizedEmail = email.toLowerCase().trim();
 
         const password_hash = await bcrypt.hash(password, 10);
 
@@ -45,7 +45,7 @@ export async function register(req, res) {
             return res.status(409).json({ error: 'Ya existe un usuario con ese mail' }); 
         }
         console.error('Error al crear usuario:', error);
-        res.status(500).json({ error: 'Error interno al registrar el usuario'})
+        return res.status(500).json({ error: 'Error interno al registrar el usuario'});
     }
 }
 
@@ -74,7 +74,7 @@ export async function login(req, res) {
         : false;
 
         if(!user || !isValidPassword) {
-            return res.status(401).json({ error: 'Credenciales inválidas'})
+            return res.status(401).json({ error: 'Credenciales inválidas'});
         }
 
         const token = jwt.sign(
@@ -94,6 +94,23 @@ export async function login(req, res) {
 
     } catch (error) {
         console.error('Error al iniciar sesión:', error);
-        return res.status(500).json({ error: 'Error interno al iniciar sesión'})
+        return res.status(500).json({ error: 'Error interno al iniciar sesión'});
+    }
+}
+
+export async function me(req, res) {
+    try {
+        const user = await User.findByPk(req.user.id, {
+            attributes: ['id', 'name' ,'email', 'created_at']
+        });
+
+        if (!user){
+            return res.status(401).json({ error: 'No autorizado'})
+        }
+
+        return res.status(200).json(user)
+    } catch (error) {
+        console.error('Error al obtener usuario:', error);
+        return res.status(500).json({ error: 'Error interno al obtener el usuario' });
     }
 }
