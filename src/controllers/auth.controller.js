@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import User from "../models/User.js";
+import { User } from "../models/index.js";
 import jwt from 'jsonwebtoken';
 
 export async function register(req, res) {
