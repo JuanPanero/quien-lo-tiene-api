@@ -3,6 +3,8 @@ import sequelize from './db.js';
 import authRouter from './routes/auth.routes.js';
 import helmet from 'helmet';
 import cors from 'cors';
+import { AppError } from './utils/AppError.js';
+import { errorHandler } from './middlewares/errorHandler.middleware.js';
 
 const app = express();
 
@@ -22,5 +24,11 @@ app.get('/health', async(req, res) => {
         res.status(500).json({ ok: false, db: 'disconnected'});
     }
 });
+
+app.use((req, res, next) => {
+    next(AppError.notFound('Ruta no encontrada'));
+});
+
+app.use(errorHandler);
 
 export default app;
