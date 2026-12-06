@@ -1,16 +1,15 @@
-import { registerUser, loginUser, getCurrentUser } from "../services/auth.service.js";
-
+import * as authService from "../services/auth.service.js";
 export async function register(req, res) {
-    const user = await registerUser(req.body ?? {});
+    const user = await authService.register(req.validated.body);
     return res.status(201).json(user);
 }
 
 export async function login(req, res) {
-    const result = await loginUser(req.body ?? {});
+    const result = await authService.login(req.validated.body);
     return res.status(200).json(result);
 }
 
 export async function me(req, res) {
-    const user = await getCurrentUser(req.user.id);
+    const user = await authService.me(req.user.id);
     return res.status(200).json(user);
 }

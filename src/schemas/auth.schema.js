@@ -4,11 +4,13 @@ export const registerSchema = z.object({
     name: z
         .string('El nombre es requerido')
         .trim()
-        .min(1, 'El nombre no puede estar vacío'),  
+        .min(1, 'El nombre no puede estar vacío') 
+        .max(255, 'El nombre es demasiado largo'),  
     email: z
         .string('El email es requerido')
         .trim()
         .toLowerCase()
+        .max(255, 'El email es demasiado largo')  
         .pipe(z.email('El formato del email es inválido')),
     password: z
         .string('La contraseña es requerida')
@@ -24,6 +26,7 @@ export const loginSchema = z.object({
         .string('El email es requerido')
         .trim()
         .toLowerCase()
+        .max(255, 'El email es demasiado largo')  
         .pipe(z.email('El formato del email es inválido')),
     password: z
         .string('La contraseña es requerida')

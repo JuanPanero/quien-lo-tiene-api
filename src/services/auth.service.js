@@ -3,7 +3,7 @@ import { User } from "../models/index.js";
 import jwt from 'jsonwebtoken';
 import { AppError } from "../utils/AppError.js";
 
-export async function registerUser( {name, email, password}) {
+export async function register( {name, email, password}) {
     const password_hash = await bcrypt.hash(password, 10);
     try{        
         const user = await User.create({
@@ -26,7 +26,7 @@ export async function registerUser( {name, email, password}) {
     }
 }
 
-export async function loginUser( { email, password }) {
+export async function login( { email, password }) {
     if (Buffer.byteLength(password, 'utf8') > 72) {
         throw AppError.unauthorized('Credenciales inválidas')
     }
@@ -57,7 +57,7 @@ export async function loginUser( { email, password }) {
     }
 }
 
-export async function getCurrentUser(userId) {
+export async function me(userId) {
     const user = await User.findByPk(userId, {
         attributes: ['id', 'name', 'email', 'created_at'],
     });

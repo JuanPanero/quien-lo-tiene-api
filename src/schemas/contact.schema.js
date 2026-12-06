@@ -3,12 +3,16 @@ import { z } from "zod";
 const emptyStringToNull = (val) =>
     typeof val === 'string' && val.trim() === '' ? null : val;
 
+const emptyStringToUndefined = (val) =>
+     typeof val === 'string' && val.trim() === '' ? undefined : val;
+
 const optionalEmail = z.preprocess(
     emptyStringToNull,
     z
         .string('El email debe ser un texto')
         .trim()
         .toLowerCase()
+        .max(255, 'El email es demasiado largo')
         .pipe(z.email('El formato del email es inválido'))
         .nullable()
         .optional()
@@ -32,12 +36,15 @@ export const contactIdParamsSchema = z.object({
 });
 
 export const listContactsQuerySchema = z.object({
-    search: z
-        .string()
-        .trim()
-        .min(1)
-        .max(100)
-        .optional(),
+    search: z.preprocess(
+        emptyStringToUndefined,
+        z
+            .string('La búsqueda debe ser un texto')
+            .trim()
+            .min(1)
+            .max(100, 'La búsqueda es demasiado larga')
+            .optional()
+    ),
 });
 
 export const createContactSchema = z.object({
@@ -64,6 +71,6 @@ export const updateContactSchema = z
         phone: optionalPhone,
     })
     .refine(
-        (data) => Object.keys(data).length > 0,
+        (data) => Object.values(data).some((v) => v !== undefined),
         'Debe enviar al menos un campo para actualizar'
 );

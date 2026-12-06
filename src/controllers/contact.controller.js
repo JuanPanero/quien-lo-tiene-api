@@ -11,7 +11,7 @@ export async function getContactById(req, res) {
 }
 
 export async function createContact(req, res) {
-    const contact = await contactService.createContact(req.user.id, req.body);
+    const contact = await contactService.createContact(req.user.id, req.validated.body);
     return res.status(201).json(contact);
 }
 
@@ -19,7 +19,7 @@ export async function updateContact(req, res) {
     const contact = await contactService.updateContact(
         req.user.id,
         req.validated.params.id,
-        req.body
+        req.validated.body
     );
     return res.status(200).json(contact);
 }
