@@ -5,5 +5,6 @@ export const authLimiter = rateLimit({
     limit: 20,                // máximo de requests por IP en esa ventana
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    message: { error: 'Demasiados intentos, intentá más tarde' },
+    skip: () => process.env.NODE_ENV === 'test',
+    message: { error: 'Demasiados intentos, intentá más tarde', code: 'TOO_MANY_REQUESTS' },
 })

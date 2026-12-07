@@ -1,0 +1,26 @@
+info:
+  name: create
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/contacts/
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Juan Pérez",
+        "email": "juan@ejemplo.com",
+        "phone": "+54 11 1234-5678"
+      }
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
